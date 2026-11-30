@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "ph_and_co:block/forging_press",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "ph_and_co:block/forging_press"
+    },
+    "facing=south": {
+      "model": "ph_and_co:block/forging_press",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ph_and_co:block/forging_press",
+      "y": 270
+    }
+  }
+}

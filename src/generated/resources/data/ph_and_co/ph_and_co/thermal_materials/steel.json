@@ -1,0 +1,16 @@
+{
+  "items": [
+    "overgeared:heated_steel_ingot",
+    "overgeared:heated_crude_steel",
+    "ph_and_co:heated_steel_plate"
+  ],
+  "tags": [
+    "c:ingots/steel",
+    "overgeared:tool_parts/steel"
+  ],
+  "thermal_conductivity": 0.028,
+  "working_temperature": {
+    "max": 1700.0,
+    "min": 950.0
+  }
+}

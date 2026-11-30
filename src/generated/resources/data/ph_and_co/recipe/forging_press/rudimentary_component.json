@@ -1,0 +1,17 @@
+{
+  "type": "ph_and_co:forging_press",
+  "ingredient": {
+    "item": "ph_and_co:heated_copper_plate"
+  },
+  "mold": {
+    "item": "ph_and_co:component_mold"
+  },
+  "results": [
+    {
+      "item": {
+        "count": 4,
+        "id": "ph_and_co:rudimentary_component"
+      }
+    }
+  ]
+}

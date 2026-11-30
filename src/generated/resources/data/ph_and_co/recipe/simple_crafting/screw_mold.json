@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "ph_and_co:brass_screw"
+    },
+    "C": {
+      "item": "ph_and_co:brass_screw"
+    },
+    "S": {
+      "item": "overgeared:steel_plate"
+    }
+  },
+  "pattern": [
+    "B B",
+    "SCS",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ph_and_co:screw_mold"
+  }
+}

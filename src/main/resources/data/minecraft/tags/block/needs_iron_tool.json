@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "ph_and_co:silver_ore",
+    "ph_and_co:deepslate_silver_ore",
+    "ph_and_co:raw_silver_block",
+    "ph_and_co:silver_block"
+  ]
+}

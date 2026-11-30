@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "ph_and_co:block/raw_silver_block"
+  }
+}

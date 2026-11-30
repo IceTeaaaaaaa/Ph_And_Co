@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "ph_and_co:salt"
+    },
+    {
+      "item": "ph_and_co:salt"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 500,
+      "fluid": "ph_and_co:sulfuric_acid"
+    }
+  ],
+  "results": [
+    {
+      "amount": 500,
+      "id": "ph_and_co:hydrochloric_acid"
+    }
+  ]
+}

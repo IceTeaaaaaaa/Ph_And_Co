@@ -1,0 +1,12 @@
+{
+  "type": "ph_and_co:freezing",
+  "cookingtime": 60,
+  "ingredient": {
+    "item": "ph_and_co:hot_water_bucket"
+  },
+  "required_max_temp": 20.0,
+  "result": {
+    "count": 1,
+    "id": "minecraft:water_bucket"
+  }
+}

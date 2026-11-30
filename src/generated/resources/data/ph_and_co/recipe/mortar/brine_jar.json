@@ -1,0 +1,21 @@
+{
+  "type": "ph_and_co:mortar",
+  "ingredients": [
+    {
+      "count": 1,
+      "item": "ph_and_co:water_jar"
+    },
+    {
+      "count": 1,
+      "item": "ph_and_co:salt"
+    }
+  ],
+  "results": [
+    {
+      "item": {
+        "count": 1,
+        "id": "ph_and_co:brine_jar"
+      }
+    }
+  ]
+}

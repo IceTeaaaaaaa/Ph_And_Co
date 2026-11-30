@@ -134,6 +134,9 @@ neoForge {
 configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
+configurations.all {
+    exclude group: "dev.engine_room.flywheel"
+}
 
 dependencies {
 
@@ -148,6 +151,10 @@ dependencies {
 
     implementation "curse.maven:overgeared-1277786:8298434"
 
+
+    implementation("net.createmod.ponder:ponder-neoforge:1.0.82+mc1.21.1")
+    implementation("dev.engine-room.flywheel:flywheel-neoforge-1.21.1:+")
+
 //    implementation "curse.maven:cold-sweat-506194:7898055"
 
     compileOnly "curse.maven:jei-238222:8732390"
@@ -157,6 +164,8 @@ dependencies {
     runtimeOnly "curse.maven:jei-238222:8732390"
 
     runtimeOnly "curse.maven:emi-580555:8081408"
+
+    runtimeOnly "curse.maven:bestinpack-1733311:9607483"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
@@ -203,7 +212,11 @@ publishing {
     repositories {
         maven {
             url "file://${project.projectDir}/repo"
+
         }
+        maven { url = "https://maven.neoforged.net/releases/" }
+        maven { url = "https://maven.createmod.net" }
+        maven { url = "https://maven.tterrag.com" }
     }
 }
 

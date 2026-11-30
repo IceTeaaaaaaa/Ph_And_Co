@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    "ph_and_co:heavy_tank",
+    "ph_and_co:forging_press",
+    "ph_and_co:silver_ore",
+    "ph_and_co:deepslate_silver_ore",
+    "ph_and_co:raw_silver_block",
+    "ph_and_co:silver_block",
+    "ph_and_co:copper_radiator",
+    "ph_and_co:silver_radiator",
+    "ph_and_co:gold_radiator",
+    "ph_and_co:heavy_fluid_pipe",
+    "ph_and_co:heavy_pump",
+    "ph_and_co:component_mold",
+    "ph_and_co:sword_blade_mold",
+    "ph_and_co:pickaxe_head_mold",
+    "ph_and_co:axe_head_mold",
+    "ph_and_co:shovel_head_mold",
+    "ph_and_co:hoe_head_mold",
+    "ph_and_co:nail_mold",
+    "ph_and_co:screw_mold",
+    "ph_and_co:piping_mold",
+    "ph_and_co:oil_cauldron",
+    "ph_and_co:brine_cauldron"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_hot_water_bucket": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ph_and_co:hot_water_bucket"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ph_and_co:cool_hot_water_bucket"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_hot_water_bucket"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ph_and_co:cool_hot_water_bucket"
+    ]
+  }
+}

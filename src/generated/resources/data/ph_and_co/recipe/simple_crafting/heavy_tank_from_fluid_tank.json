@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "ph_and_co:reinforced_steel_plate"
+    },
+    "R": {
+      "item": "ph_and_co:reinforced_glass"
+    },
+    "T": {
+      "item": "create:fluid_tank"
+    }
+  },
+  "pattern": [
+    " B ",
+    "RTR",
+    " B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ph_and_co:heavy_tank"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "ph_and_co:block/press_mold_base",
+  "textures": {
+    "top": "ph_and_co:block/pickaxe_head_mold",
+    "particle": "ph_and_co:block/pickaxe_head_mold"
+  }
+}

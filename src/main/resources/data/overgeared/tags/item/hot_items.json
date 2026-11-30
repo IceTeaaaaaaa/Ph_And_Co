@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "ph_and_co:molten_glass_bucket",
+    "ph_and_co:molten_brass_bucket",
+    "ph_and_co:molten_gold_bucket",
+    "ph_and_co:molten_copper_bucket",
+    "ph_and_co:molten_iron_bucket",
+    "ph_and_co:molten_steel_bucket",
+    "ph_and_co:molten_silver_bucket"
+  ]
+}

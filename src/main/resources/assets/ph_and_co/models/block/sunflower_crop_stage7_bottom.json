@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "ph_and_co:block/sunflower_crop_stage7_bottom"
+  }
+}

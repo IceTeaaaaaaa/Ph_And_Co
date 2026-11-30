@@ -6,12 +6,15 @@
     "ph_and_co:heated_brass_plate",
     "ph_and_co:heated_copper_plate",
     "ph_and_co:heated_gold_plate",
+    "ph_and_co:heated_silver_plate",
     "ph_and_co:heated_brass_ingot",
     "ph_and_co:heated_gold_ingot",
+    "overgeared:heated_silver_ingot",
     "ph_and_co:incomplete_nails",
     "ph_and_co:incomplete_nails_steel",
     "ph_and_co:incomplete_reinforced_steel_plate",
     "ph_and_co:heated_glass_panel",
-    "ph_and_co:molten_glass_blob"
+    "ph_and_co:molten_glass_blob",
+    "ph_and_co:hot_water_bucket"
   ]
 }

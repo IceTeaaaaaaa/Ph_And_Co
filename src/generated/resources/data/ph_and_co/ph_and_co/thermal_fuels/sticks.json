@@ -1,0 +1,11 @@
+{
+  "heating_speed_multiplier": 1.1,
+  "items": [
+    "minecraft:stick"
+  ],
+  "max_flame_temperature": 270.0,
+  "tags": [
+    "minecraft:leaves"
+  ],
+  "temperature_delta": 270.0
+}

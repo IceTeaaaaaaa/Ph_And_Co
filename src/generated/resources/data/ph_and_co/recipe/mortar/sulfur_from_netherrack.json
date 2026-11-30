@@ -1,0 +1,29 @@
+{
+  "type": "ph_and_co:mortar",
+  "ingredients": [
+    {
+      "count": 2,
+      "item": "minecraft:netherrack"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:coal"
+    }
+  ],
+  "processing_time": 25,
+  "results": [
+    {
+      "item": {
+        "count": 2,
+        "id": "ph_and_co:sulfur"
+      }
+    },
+    {
+      "chance": 0.5,
+      "item": {
+        "count": 1,
+        "id": "ph_and_co:sulfur"
+      }
+    }
+  ]
+}

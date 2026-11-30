@@ -1,0 +1,15 @@
+{
+  "items": [
+    "overgeared:heated_copper_ingot",
+    "ph_and_co:heated_copper_plate"
+  ],
+  "tags": [
+    "c:ingots/copper",
+    "overgeared:tool_parts/copper"
+  ],
+  "thermal_conductivity": 0.055,
+  "working_temperature": {
+    "max": 1080.0,
+    "min": 400.0
+  }
+}

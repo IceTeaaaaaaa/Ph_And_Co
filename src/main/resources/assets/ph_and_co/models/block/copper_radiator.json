@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "ph_and_co:block/copper_radiator_top",
+    "side": "ph_and_co:block/copper_radiator_side"
+  }
+}

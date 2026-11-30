@@ -1,0 +1,12 @@
+{
+  "type": "ph_and_co:freezing",
+  "cookingtime": 100,
+  "ingredient": {
+    "item": "minecraft:water_bucket"
+  },
+  "required_max_temp": -15.0,
+  "result": {
+    "count": 1,
+    "id": "minecraft:packed_ice"
+  }
+}

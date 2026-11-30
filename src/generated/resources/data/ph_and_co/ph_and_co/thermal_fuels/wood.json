@@ -1,0 +1,9 @@
+{
+  "heating_speed_multiplier": 0.7,
+  "max_flame_temperature": 450.0,
+  "tags": [
+    "minecraft:planks",
+    "minecraft:logs"
+  ],
+  "temperature_delta": 450.0
+}

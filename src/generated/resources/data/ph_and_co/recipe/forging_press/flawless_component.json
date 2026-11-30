@@ -1,0 +1,24 @@
+{
+  "type": "ph_and_co:forging_press",
+  "ingredient": {
+    "item": "ph_and_co:heated_steel_plate"
+  },
+  "mold": {
+    "item": "ph_and_co:component_mold"
+  },
+  "results": [
+    {
+      "item": {
+        "count": 1,
+        "id": "ph_and_co:flawless_component"
+      }
+    },
+    {
+      "chance": 0.35,
+      "item": {
+        "count": 1,
+        "id": "ph_and_co:steel_scrap"
+      }
+    }
+  ]
+}

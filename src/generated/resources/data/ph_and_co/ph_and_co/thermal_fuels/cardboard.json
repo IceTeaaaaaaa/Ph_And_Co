@@ -1,0 +1,16 @@
+{
+  "heating_speed_multiplier": 1.5,
+  "items": [
+    "create:cardboard",
+    "create:cardboard_sword",
+    "create:cardboard_block",
+    "create:bound_cardboard_block",
+    "create:cardboard_boots",
+    "create:cardboard_leggings",
+    "create:cardboard_chestplate",
+    "create:cardboard_helmet",
+    "c:paper"
+  ],
+  "max_flame_temperature": 200.0,
+  "temperature_delta": 200.0
+}

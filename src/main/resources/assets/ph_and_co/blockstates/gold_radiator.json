@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ph_and_co:block/gold_radiator"
+    },
+    "facing=south": {
+      "model": "ph_and_co:block/gold_radiator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ph_and_co:block/gold_radiator",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "ph_and_co:block/gold_radiator",
+      "y": 90
+    }
+  }
+}

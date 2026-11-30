@@ -1,0 +1,26 @@
+{
+  "type": "ph_and_co:mortar",
+  "ingredients": [
+    {
+      "count": 1,
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "count": 3,
+      "item": "ph_and_co:sulfur"
+    },
+    {
+      "count": 1,
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "processing_time": 60,
+  "results": [
+    {
+      "item": {
+        "count": 1,
+        "id": "ph_and_co:sulfuric_acid_bucket"
+      }
+    }
+  ]
+}

@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.BlastFurnaceBlock;
 import net.minecraft.world.level.block.SmokerBlock;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 
 public class ColdFurnaceRenderer implements BlockEntityRenderer<AbstractFurnaceBlockEntity> {
@@ -33,8 +34,8 @@ public class ColdFurnaceRenderer implements BlockEntityRenderer<AbstractFurnaceB
     public ColdFurnaceRenderer(BlockEntityRendererProvider.Context context) {}
 
     @Override
-    public void render(AbstractFurnaceBlockEntity furnace, float partialTick, PoseStack poseStack,
-                       MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
+    public void render(AbstractFurnaceBlockEntity furnace, float partialTick, @NotNull PoseStack poseStack,
+                       @NotNull MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
         Level level = furnace.getLevel();
         if (level == null) return;
 
@@ -48,36 +49,49 @@ public class ColdFurnaceRenderer implements BlockEntityRenderer<AbstractFurnaceB
         if (!(state.getBlock() instanceof AbstractFurnaceBlock)) return;
 
         Direction facing = state.getValue(AbstractFurnaceBlock.FACING);
-        ResourceLocation texture = (state.getBlock() instanceof BlastFurnaceBlock)
-                ? BLAST_FURNACE_COLD_TEX
-                : (state.getBlock() instanceof SmokerBlock ? SMOKER_COLD_TEX : FURNACE_COLD_TEX);
+
+
+        // Fornalha = 1 frame (16x16) | Blast Furnace = 2 frames (16x32) | Smoker = 4 frames (16x64)
+        ResourceLocation texture;
+        int totalFrames;
+        if (state.getBlock() instanceof BlastFurnaceBlock) {
+            texture = BLAST_FURNACE_COLD_TEX;
+            totalFrames = 2;
+        } else if (state.getBlock() instanceof SmokerBlock) {
+            texture = SMOKER_COLD_TEX;
+            totalFrames = 4;
+        } else {
+            texture = FURNACE_COLD_TEX;
+            totalFrames = 1;
+        }
+
+        int frame_time = 10; // Ticks por quadro
+        int currentFrame = (totalFrames > 1) ? (int) ((level.getGameTime() / frame_time) % totalFrames) : 0;
+        float vMin = (float) currentFrame / totalFrames;
+        float vMax = (float) (currentFrame + 1) / totalFrames;
+
 
         poseStack.pushPose();
 
-        // No BlockEntityRenderer, (0,0,0) JÁ É o canto do bloco!
         poseStack.translate(0.5f, 0.5f, 0.5f);
         float rotY = switch (facing) {
-            case SOUTH -> 0.0f;
             case WEST  -> -90.0f;
             case NORTH -> 180.0f;
             case EAST  -> 90.0f;
             default    -> 0.0f;
         };
         poseStack.mulPose(Axis.YP.rotationDegrees(rotY));
-        // Posiciona 0.001f à frente da face frontal (Z = +0.501f) para substituir a textura original
+        // 0.001f à frente da face frontal para cobrir a textura original
         poseStack.translate(-0.5f, -0.5f, 0.501f);
 
         VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutout(texture));
         Matrix4f mat = poseStack.last().pose();
-
-        // Usa FULL_BRIGHT (ou packedLight se quiser que só a chama brilhe via máscara)
         int light = LightTexture.FULL_BRIGHT;
 
-        // Desenha o PNG 16x16 completo na frente do bloco
-        consumer.addVertex(mat, 0.0f, 0.0f, 0.0f).setColor(255, 255, 255, 255).setUv(0.0f, 1.0f).setOverlay(packedOverlay).setLight(light).setNormal(0, 0, 1);
-        consumer.addVertex(mat, 1.0f, 0.0f, 0.0f).setColor(255, 255, 255, 255).setUv(1.0f, 1.0f).setOverlay(packedOverlay).setLight(light).setNormal(0, 0, 1);
-        consumer.addVertex(mat, 1.0f, 1.0f, 0.0f).setColor(255, 255, 255, 255).setUv(1.0f, 0.0f).setOverlay(packedOverlay).setLight(light).setNormal(0, 0, 1);
-        consumer.addVertex(mat, 0.0f, 1.0f, 0.0f).setColor(255, 255, 255, 255).setUv(0.0f, 0.0f).setOverlay(packedOverlay).setLight(light).setNormal(0, 0, 1);
+        consumer.addVertex(mat, 0.0f, 0.0f, 0.0f).setColor(255, 255, 255, 255).setUv(0.0f, vMax).setOverlay(packedOverlay).setLight(light).setNormal(0, 0, 1);
+        consumer.addVertex(mat, 1.0f, 0.0f, 0.0f).setColor(255, 255, 255, 255).setUv(1.0f, vMax).setOverlay(packedOverlay).setLight(light).setNormal(0, 0, 1);
+        consumer.addVertex(mat, 1.0f, 1.0f, 0.0f).setColor(255, 255, 255, 255).setUv(1.0f, vMin).setOverlay(packedOverlay).setLight(light).setNormal(0, 0, 1);
+        consumer.addVertex(mat, 0.0f, 1.0f, 0.0f).setColor(255, 255, 255, 255).setUv(0.0f, vMin).setOverlay(packedOverlay).setLight(light).setNormal(0, 0, 1);
 
         poseStack.popPose();
     }

@@ -1,0 +1,9 @@
+{
+  "heating_speed_multiplier": 2.2,
+  "items": [
+    "create:blaze_cake",
+    "create:creative_blaze_cake"
+  ],
+  "max_flame_temperature": 1800.0,
+  "temperature_delta": 1800.0
+}

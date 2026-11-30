@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sword_blade_mold": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ph_and_co:sword_blade_mold"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "ph_and_co:forging_press/iron_sword_blade"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sword_blade_mold"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ph_and_co:forging_press/iron_sword_blade"
+    ]
+  }
+}

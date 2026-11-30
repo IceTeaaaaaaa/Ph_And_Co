@@ -1,0 +1,16 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "fluid_stack",
+      "amount": 250,
+      "fluid": "ph_and_co:hot_water"
+    }
+  ],
+  "results": [
+    {
+      "amount": 250,
+      "id": "minecraft:water"
+    }
+  ]
+}

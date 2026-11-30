@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "ph_and_co:reinforced_steel_plate"
+    },
+    "C": {
+      "item": "minecraft:barrel"
+    },
+    "R": {
+      "item": "ph_and_co:reinforced_glass"
+    },
+    "S": {
+      "item": "ph_and_co:nail_steel"
+    }
+  },
+  "pattern": [
+    "SBS",
+    "RCR",
+    "SBS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ph_and_co:heavy_tank"
+  }
+}

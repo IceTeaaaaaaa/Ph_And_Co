@@ -1,0 +1,8 @@
+{
+  "heating_speed_multiplier": 0.9,
+  "items": [
+    "minecraft:charcoal"
+  ],
+  "max_flame_temperature": 750.0,
+  "temperature_delta": 750.0
+}

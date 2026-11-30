@@ -1,0 +1,14 @@
+{
+  "items": [
+    "overgeared:heated_iron_ingot",
+    "ph_and_co:heated_iron_plate"
+  ],
+  "tags": [
+    "c:ingots/iron",
+    "overgeared:tool_parts/iron"
+  ],
+  "working_temperature": {
+    "max": 1530.0,
+    "min": 650.0
+  }
+}

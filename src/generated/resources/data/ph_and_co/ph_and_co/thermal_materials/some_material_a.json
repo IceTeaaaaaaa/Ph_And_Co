@@ -1,0 +1,15 @@
+{
+  "items": [
+    "ph_and_co:material_a"
+  ],
+  "tags": [
+    "ph_and_co:material_a",
+    "ph_and_co:tool_parts/material_a"
+  ],
+  "thermal_conductivity": 0.03,
+  "transition_temperature": -20.0,
+  "working_temperature": {
+    "max": -110.0,
+    "min": -273.15
+  }
+}

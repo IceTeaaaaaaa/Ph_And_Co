@@ -1,0 +1,24 @@
+{
+  "type": "ph_and_co:forging_press",
+  "ingredient": {
+    "item": "ph_and_co:heated_iron_plate"
+  },
+  "mold": {
+    "item": "ph_and_co:component_mold"
+  },
+  "results": [
+    {
+      "item": {
+        "count": 3,
+        "id": "ph_and_co:essential_component"
+      }
+    },
+    {
+      "chance": 0.35,
+      "item": {
+        "count": 1,
+        "id": "ph_and_co:iron_scrap"
+      }
+    }
+  ]
+}

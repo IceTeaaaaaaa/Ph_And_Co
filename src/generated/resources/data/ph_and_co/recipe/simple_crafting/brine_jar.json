@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ph_and_co:water_jar"
+    },
+    {
+      "item": "ph_and_co:salt"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ph_and_co:brine_jar"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "ph_and_co:forging_press",
+  "ingredient": {
+    "item": "ph_and_co:heated_brass_plate"
+  },
+  "mold": {
+    "item": "ph_and_co:component_mold"
+  },
+  "results": [
+    {
+      "item": {
+        "count": 2,
+        "id": "ph_and_co:sophisticated_component"
+      }
+    }
+  ]
+}

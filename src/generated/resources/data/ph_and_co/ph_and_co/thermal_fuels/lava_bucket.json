@@ -1,0 +1,8 @@
+{
+  "heating_speed_multiplier": 3.0,
+  "items": [
+    "minecraft:lava_bucket"
+  ],
+  "max_flame_temperature": 1550.0,
+  "temperature_delta": 1550.0
+}

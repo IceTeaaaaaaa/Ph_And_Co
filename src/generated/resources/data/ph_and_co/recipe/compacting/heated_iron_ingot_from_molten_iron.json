@@ -1,0 +1,15 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "ph_and_co:molten_iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "overgeared:heated_iron_ingot"
+    }
+  ]
+}

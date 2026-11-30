@@ -1,0 +1,17 @@
+{
+  "type": "ph_and_co:forging_press",
+  "ingredient": {
+    "item": "ph_and_co:heated_steel_plate"
+  },
+  "mold": {
+    "item": "ph_and_co:nail_mold"
+  },
+  "results": [
+    {
+      "item": {
+        "count": 6,
+        "id": "ph_and_co:nail_steel"
+      }
+    }
+  ]
+}

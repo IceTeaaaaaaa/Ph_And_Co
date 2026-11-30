@@ -1,0 +1,17 @@
+{
+  "type": "ph_and_co:forging_press",
+  "ingredient": {
+    "item": "ph_and_co:heated_steel_plate"
+  },
+  "mold": {
+    "item": "ph_and_co:axe_head_mold"
+  },
+  "results": [
+    {
+      "item": {
+        "count": 1,
+        "id": "overgeared:steel_axe_head"
+      }
+    }
+  ]
+}

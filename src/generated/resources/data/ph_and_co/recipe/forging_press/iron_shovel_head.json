@@ -1,0 +1,17 @@
+{
+  "type": "ph_and_co:forging_press",
+  "ingredient": {
+    "item": "ph_and_co:heated_iron_plate"
+  },
+  "mold": {
+    "item": "ph_and_co:shovel_head_mold"
+  },
+  "results": [
+    {
+      "item": {
+        "count": 1,
+        "id": "overgeared:iron_shovel_head"
+      }
+    }
+  ]
+}

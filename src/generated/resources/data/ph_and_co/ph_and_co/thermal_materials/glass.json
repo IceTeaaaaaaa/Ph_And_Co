@@ -1,0 +1,19 @@
+{
+  "items": [
+    "ph_and_co:glass_powder",
+    "ph_and_co:molten_glass_blob",
+    "ph_and_co:heated_glass_panel",
+    "ph_and_co:shattered_glass",
+    "minecraft:glass",
+    "minecraft:glass_pane"
+  ],
+  "tags": [
+    "c:glass_blocks",
+    "c:glass_panes"
+  ],
+  "thermal_conductivity": 0.03,
+  "working_temperature": {
+    "max": 1400.0,
+    "min": 650.0
+  }
+}

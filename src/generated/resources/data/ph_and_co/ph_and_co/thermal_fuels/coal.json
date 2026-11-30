@@ -1,0 +1,8 @@
+{
+  "heating_speed_multiplier": 1.1,
+  "items": [
+    "minecraft:coal"
+  ],
+  "max_flame_temperature": 950.0,
+  "temperature_delta": 950.0
+}

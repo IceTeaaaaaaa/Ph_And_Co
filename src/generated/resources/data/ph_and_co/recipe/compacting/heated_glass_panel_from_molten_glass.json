@@ -1,0 +1,15 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "amount": 100,
+      "fluid": "ph_and_co:molten_glass"
+    }
+  ],
+  "results": [
+    {
+      "id": "ph_and_co:heated_glass_panel"
+    }
+  ]
+}

@@ -29,15 +29,18 @@ public record MortarRecipe(
         }
 
         for (SizedIngredient sizedIng : ingredients) {
-            boolean found = false;
+            int remaining = sizedIng.count();
             for (ItemStack stack : available) {
-                if (sizedIng.ingredient().test(stack) && stack.getCount() >= sizedIng.count()) {
-                    found = true;
-                    stack.shrink(sizedIng.count());
-                    break;
+                if (!stack.isEmpty() && sizedIng.ingredient().test(stack)) {
+                    int take = Math.min(remaining, stack.getCount());
+                    stack.shrink(take);
+                    remaining -= take;
+                    if (remaining <= 0) {
+                        break;
+                    }
                 }
             }
-            if (!found) return false;
+            if (remaining > 0) return false;
         }
         return true;
     }

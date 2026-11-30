@@ -1,0 +1,35 @@
+{
+  "items": [
+    "overgeared:tool_parts/copper"
+  ],
+  "max_quench_temp": 700.0,
+  "mediums": {
+    "minecraft:water": {
+      "in_range": {
+        "color_hex": 16032353,
+        "damage_bonus": -0.05,
+        "max_durability_bonus": 0.3,
+        "speed_bonus": 0.12,
+        "state_id": "soft"
+      },
+      "over_temp": {
+        "color_hex": 14034984,
+        "damage_bonus": -0.25,
+        "instant_durability_loss_pct": 0.5,
+        "max_durability_bonus": -0.5,
+        "speed_bonus": -0.25,
+        "state_id": "brittle"
+      },
+      "under_temp": {
+        "color_hex": 15167313,
+        "damage_bonus": 0.05,
+        "instant_durability_loss_pct": 0.1,
+        "max_durability_bonus": -0.35,
+        "speed_bonus": -0.05,
+        "state_id": "brittle"
+      }
+    }
+  },
+  "min_quench_temp": 500.0,
+  "overheat_temp": 750.0
+}

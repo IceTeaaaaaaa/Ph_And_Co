@@ -1,0 +1,14 @@
+{
+  "items": [
+    "overgeared:heated_netherite_composite"
+  ],
+  "tags": [
+    "c:ingots/netherite"
+  ],
+  "thermal_conductivity": 0.018,
+  "transition_temperature": 100.0,
+  "working_temperature": {
+    "max": 2800.0,
+    "min": 1400.0
+  }
+}

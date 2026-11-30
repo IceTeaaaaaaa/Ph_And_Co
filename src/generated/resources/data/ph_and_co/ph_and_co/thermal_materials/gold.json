@@ -1,0 +1,19 @@
+{
+  "items": [
+    "ph_and_co:heated_gold_ingot",
+    "ph_and_co:heated_gold_plate",
+    "ph_and_co:gold_plate",
+    "minecraft:gold_ingot",
+    "minecraft:raw_gold"
+  ],
+  "tags": [
+    "c:ingots/gold",
+    "overgeared:tool_parts/gold",
+    "overgeared:tool_parts/golden"
+  ],
+  "thermal_conductivity": 0.05,
+  "working_temperature": {
+    "max": 1060.0,
+    "min": 420.0
+  }
+}

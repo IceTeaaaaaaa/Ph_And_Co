@@ -1,0 +1,22 @@
+{
+  "type": "ph_and_co:mortar",
+  "ingredients": [
+    {
+      "count": 1,
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "count": 3,
+      "item": "ph_and_co:salt"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "item": {
+        "count": 1,
+        "id": "ph_and_co:brine_bucket"
+      }
+    }
+  ]
+}

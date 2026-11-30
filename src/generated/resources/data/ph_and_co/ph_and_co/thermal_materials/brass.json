@@ -1,0 +1,16 @@
+{
+  "items": [
+    "ph_and_co:heated_brass_ingot",
+    "ph_and_co:heated_brass_plate",
+    "ph_and_co:brass_plate",
+    "create:brass_ingot"
+  ],
+  "tags": [
+    "c:ingots/brass"
+  ],
+  "thermal_conductivity": 0.052,
+  "working_temperature": {
+    "max": 930.0,
+    "min": 400.0
+  }
+}

@@ -5,6 +5,7 @@ import com.bruno.ph_and_co.recipe.ChanceResult;
 import com.bruno.ph_and_co.recipe.ModRecipes;
 import com.bruno.ph_and_co.recipe.MortarRecipe;
 import com.bruno.ph_and_co.recipe.MortarRecipeInput;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
@@ -20,9 +21,12 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 public class MortarMenu extends AbstractContainerMenu {
@@ -33,6 +37,8 @@ public class MortarMenu extends AbstractContainerMenu {
     public int progress = 0;
     public int maxProgress = 20;
     private long lastTickTime = 0;
+    @Nullable
+    private ResourceLocation activeRecipeId = null;
 
     public MortarMenu(int containerId, Inventory playerInventory) {
         this(containerId, playerInventory, new SimpleContainer(8), new SimpleContainerData(2));
@@ -55,7 +61,12 @@ public class MortarMenu extends AbstractContainerMenu {
 
 
         for (int row = 0; row < 2; row++) {
-            this.addSlot(new Slot(mortarInventory, 6 + row, 120, 29 + (row * 18)));
+            this.addSlot(new Slot(mortarInventory, 6 + row, 120, 29 + (row * 18)) {
+                @Override
+                public boolean mayPlace(@NotNull ItemStack stack) {
+                    return false;
+                }
+            });
         }
 
 
@@ -74,19 +85,32 @@ public class MortarMenu extends AbstractContainerMenu {
         }
         this.lastTickTime = currentTime;
 
-        List<ItemStack> inputStacks = new ArrayList<>();
+        List<ItemStack> inputStacks = new ArrayList<>(6);
         for (int i = 0; i < 6; i++) inputStacks.add(this.slots.get(i).getItem());
         MortarRecipeInput recipeInput = new MortarRecipeInput(inputStacks);
 
+        // Find the most specific matching recipe (most ingredient types / total required items first)
         Optional<RecipeHolder<MortarRecipe>> recipeOpt = this.player.level()
                 .getRecipeManager()
-                .getRecipeFor(ModRecipes.MORTAR_TYPE.get(), recipeInput, this.player.level());
+                .getRecipesFor(ModRecipes.MORTAR_TYPE.get(), recipeInput, this.player.level())
+                .stream()
+                .max(Comparator.<RecipeHolder<MortarRecipe>>comparingInt(h -> h.value().ingredients().size())
+                        .thenComparingInt(h -> h.value().ingredients().stream().mapToInt(SizedIngredient::count).sum()));
 
         if (recipeOpt.isPresent()) {
-            MortarRecipe recipe = recipeOpt.get().value();
+            RecipeHolder<MortarRecipe> holder = recipeOpt.get();
+            MortarRecipe recipe = holder.value();
+
+            if (!Objects.equals(this.activeRecipeId, holder.id())) {
+                this.activeRecipeId = holder.id();
+                this.progress = 0;
+            }
+
             this.maxProgress = recipe.processTime();
 
             if (!canFitResult(recipe)) {
+                this.data.set(0, this.progress);
+                this.data.set(1, this.maxProgress);
                 return;
             }
 
@@ -101,6 +125,7 @@ public class MortarMenu extends AbstractContainerMenu {
                 this.data.set(0, 0);
             }
         } else {
+            this.activeRecipeId = null;
             this.progress = 0;
             this.data.set(0, 0);
             this.data.set(1, 20);
@@ -109,17 +134,33 @@ public class MortarMenu extends AbstractContainerMenu {
 
 
     private boolean canFitResult(MortarRecipe recipe) {
+        ItemStack[] simOut = new ItemStack[]{
+                this.slots.get(6).getItem().copy(),
+                this.slots.get(7).getItem().copy()
+        };
+
         for (ChanceResult chanceResult : recipe.results()) {
             ItemStack outputCopy = chanceResult.stack().copy();
-            boolean fits = false;
-            for (int i = 6; i <= 7; i++) {
-                ItemStack outSlot = this.slots.get(i).getItem();
-                if (outSlot.isEmpty() || (ItemStack.isSameItemSameComponents(outSlot, outputCopy) && outSlot.getCount() + outputCopy.getCount() <= outSlot.getMaxStackSize())) {
-                    fits = true;
-                    break;
+            if (outputCopy.isEmpty()) continue;
+
+            int remaining = outputCopy.getCount();
+            for (int i = 1; i >= 0; i--) {
+                ItemStack slotStack = simOut[i];
+                if (slotStack.isEmpty()) {
+                    int toPlace = Math.min(remaining, outputCopy.getMaxStackSize());
+                    simOut[i] = outputCopy.copyWithCount(toPlace);
+                    remaining -= toPlace;
+                } else if (ItemStack.isSameItemSameComponents(slotStack, outputCopy)) {
+                    int space = slotStack.getMaxStackSize() - slotStack.getCount();
+                    if (space > 0) {
+                        int toAdd = Math.min(remaining, space);
+                        slotStack.grow(toAdd);
+                        remaining -= toAdd;
+                    }
                 }
+                if (remaining <= 0) break;
             }
-            if (!fits) return false;
+            if (remaining > 0) return false;
         }
         return true;
     }
@@ -130,7 +171,7 @@ public class MortarMenu extends AbstractContainerMenu {
             int remainingToConsume = sizedIng.count();
             for (int i = 0; i < 6; i++) {
                 ItemStack slotStack = this.slots.get(i).getItem();
-                if (sizedIng.ingredient().test(slotStack)) {
+                if (!slotStack.isEmpty() && sizedIng.ingredient().test(slotStack)) {
                     int shrinkAmount = Math.min(remainingToConsume, slotStack.getCount());
                     slotStack.shrink(shrinkAmount);
                     remainingToConsume -= shrinkAmount;
@@ -146,14 +187,20 @@ public class MortarMenu extends AbstractContainerMenu {
             }
 
             ItemStack outputCopy = chanceResult.stack().copy();
-            for (int i = 7; i >= 6; i--) {
+            int remaining = outputCopy.getCount();
+            for (int i = 7; i >= 6 && remaining > 0; i--) {
                 ItemStack outSlot = this.slots.get(i).getItem();
                 if (outSlot.isEmpty()) {
-                    this.slots.get(i).set(outputCopy);
-                    break;
-                } else if (ItemStack.isSameItemSameComponents(outSlot, outputCopy) && outSlot.getCount() + outputCopy.getCount() <= outSlot.getMaxStackSize()) {
-                    outSlot.grow(outputCopy.getCount());
-                    break;
+                    int toPlace = Math.min(remaining, outputCopy.getMaxStackSize());
+                    this.slots.get(i).set(outputCopy.copyWithCount(toPlace));
+                    remaining -= toPlace;
+                } else if (ItemStack.isSameItemSameComponents(outSlot, outputCopy)) {
+                    int space = outSlot.getMaxStackSize() - outSlot.getCount();
+                    if (space > 0) {
+                        int toAdd = Math.min(remaining, space);
+                        outSlot.grow(toAdd);
+                        remaining -= toAdd;
+                    }
                 }
             }
         }
